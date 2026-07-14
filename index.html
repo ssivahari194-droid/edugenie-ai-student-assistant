@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduGenie – AI Student Assistant</title>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <div class="brand-name">EduGenie</div>
+      </div>
+      
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item active" data-target="dashboard">
+          <a href="#dashboard"><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a>
+        </li>
+        <li class="nav-item" data-target="qa">
+          <a href="#qa"><i data-lucide="help-circle"></i> <span>Academic Q&A</span></a>
+        </li>
+        <li class="nav-item" data-target="explainer">
+          <a href="#explainer"><i data-lucide="book-open"></i> <span>Concept Explainer</span></a>
+        </li>
+        <li class="nav-item" data-target="solver">
+          <a href="#solver"><i data-lucide="code-2"></i> <span>Problem Solver</span></a>
+        </li>
+        <li class="nav-item" data-target="summarizer">
+          <a href="#summarizer"><i data-lucide="align-left"></i> <span>Summarizer</span></a>
+        </li>
+        <li class="nav-item" data-target="docgen">
+          <a href="#docgen"><i data-lucide="file-text"></i> <span>Document Gen</span></a>
+        </li>
+        <li class="nav-item" data-target="interview">
+          <a href="#interview"><i data-lucide="briefcase"></i> <span>Interview Prep</span></a>
+        </li>
+        <li class="nav-item" data-target="planner">
+          <a href="#planner"><i data-lucide="calendar"></i> <span>Study Planner</span></a>
+        </li>
+        <li class="nav-item" data-target="debugger">
+          <a href="#debugger"><i data-lucide="bug"></i> <span>Code Debugger</span></a>
+        </li>
+        <li class="nav-item" data-target="tutor">
+          <a href="#tutor"><i data-lucide="graduation-cap"></i> <span>Socratic Tutor</span></a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div class="profile-avatar">S</div>
+          <div class="profile-info">
+            <div class="profile-name">Student Account</div>
+            <div class="profile-role">Premium Workspace</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <main class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <h2 class="page-title" id="current-page-title">Dashboard</h2>
+        </div>
+        
+        <div class="topbar-right">
+          <!-- Streak Indicator -->
+          <div class="stat-badge" title="Daily study streak counter">
+            <i data-lucide="flame"></i>
+            <span id="streak-counter">3 Day Streak</span>
+          </div>
+          
+          <!-- Theme Toggle -->
+          <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme">
+            <i data-lucide="sun" id="theme-icon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <section class="content-area">
+        
+        <!-- ================= DASHBOARD PAGE ================= -->
+        <div class="page-view active" id="view-dashboard">
+          <div class="dashboard-grid">
+            
+            <div class="card welcome-widget">
+              <div class="welcome-info">
+                <h1 class="welcome-title">Master Your Classes with EduGenie</h1>
+                <p>Welcome back! Your personal AI learning workspace is set up. Select any tool from the sidebar or click a quick starter below to begin studying smarter.</p>
+                <div style="margin-top: 20px; display:flex; gap: 12px;">
+                  <button class="btn btn-primary" onclick="navigateToTab('tutor')">Socratic Tutor</button>
+                  <button class="btn btn-secondary" onclick="navigateToTab('planner')">Create Study Plan</button>
+                </div>
+              </div>
+              <i data-lucide="sparkles" class="welcome-graphic"></i>
+            </div>
+
+            <!-- Stats Block -->
+            <div class="card">
+              <h3>Workspace Insights</h3>
+              <p style="margin-bottom: 20px;">Overview of your interactive study sessions.</p>
+              <div class="stats-container">
+                <div class="stat-card">
+                  <div class="stat-icon cyan"><i data-lucide="help-circle"></i></div>
+                  <div>
+                    <div class="stat-val" id="stat-questions">14</div>
+                    <div class="profile-role">Questions Asked</div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon indigo"><i data-lucide="bug"></i></div>
+                  <div>
+                    <div class="stat-val" id="stat-debugs">8</div>
+                    <div class="profile-role">Bugs Solved</div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon purple"><i data-lucide="check-square"></i></div>
+                  <div>
+                    <div class="stat-val" id="stat-tasks">82%</div>
+                    <div class="profile-role">Plan Progress</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Quick Launchers -->
+            <div class="card">
+              <h3>Quick AI Launchers</h3>
+              <p style="margin-bottom: 20px;">Run typical student assistance commands immediately.</p>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn btn-secondary" style="justify-content: flex-start;" onclick="quickLaunch('qa', 'Explain the difference between SQL and NoSQL databases.')">
+                  <i data-lucide="help-circle" style="color: var(--accent-cyan);"></i> Explain SQL vs NoSQL (Academic Q&A)
+                </button>
+                <button class="btn btn-secondary" style="justify-content: flex-start;" onclick="quickLaunch('explainer', 'Python Decorators')">
+                  <i data-lucide="book-open" style="color: var(--accent-primary);"></i> Explain Python Decorators (Concepts)
+                </button>
+                <button class="btn btn-secondary" style="justify-content: flex-start;" onclick="quickLaunch('debugger', 'var_vs_let')">
+                  <i data-lucide="bug" style="color: var(--accent-danger);"></i> Debug closure problem in JS (Debugger)
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= ACADEMIC Q&A ================= -->
+        <div class="page-view" id="view-qa">
+          <div class="tool-layout">
+            <div class="card tool-sidebar-panel">
+              <h3>Ask Academic Questions</h3>
+              <p>Type in complex concepts from math, biology, computer science, physics, and more.</p>
+              
+              <div class="form-group">
+                <label for="qa-subject">Subject Domain</label>
+                <select id="qa-subject" class="form-control">
+                  <option value="computer_science">Computer Science</option>
+                  <option value="mathematics">Mathematics</option>
+                  <option value="physics">Physics</option>
+                  <option value="chemistry">Chemistry</option>
+                  <option value="biology">Biology</option>
+                  <option value="general_knowledge">General Knowledge</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="qa-prompt">Your Question</label>
+                <textarea id="qa-prompt" class="form-control" placeholder="e.g., Explain Bayes' Theorem and what is its formula?"></textarea>
+              </div>
+              
+              <button class="btn btn-primary" id="btn-ask-qa" style="width: 100%;">
+                <i data-lucide="sparkles"></i> Ask EduGenie
+              </button>
+            </div>
+            
+            <div class="card tool-output-panel">
+              <div class="output-header">
+                <h3>Genie Response</h3>
+                <div class="output-actions">
+                  <button class="btn btn-secondary" id="btn-copy-qa" title="Copy response"><i data-lucide="copy"></i></button>
+                </div>
+              </div>
+              <div class="output-content" id="qa-output">
+                <div class="empty-state">
+                  <i data-lucide="brain-circuit"></i>
+                  <h4>Your Answer will Appear Here</h4>
+                  <p>Ask a custom question or use one of the presets to see immediate analysis.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= CONCEPT EXPLAINER ================= -->
+        <div class="page-view" id="view-explainer">
+          <div class="tool-layout">
+            <div class="card tool-sidebar-panel">
+              <h3>Programming Concepts</h3>
+              <p>Choose your coding language and input a concept to get analogies and simple explanations.</p>
+              
+              <div class="form-group">
+                <label for="explainer-lang">Programming Language</label>
+                <select id="explainer-lang" class="form-control">
+                  <option value="python">Python</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="cpp">C++</option>
+                  <option value="dsa">Data Structures & Algorithms</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="explainer-concept">Concept Topic</label>
+                <input type="text" id="explainer-concept" class="form-control" placeholder="e.g., Decorators, Promises, Pointers, Binary Search" />
+              </div>
+              
+              <button class="btn btn-primary" id="btn-explain" style="width: 100%;">
+                <i data-lucide="book-open"></i> Explain Concept
+              </button>
+            </div>
+            
+            <div class="card tool-output-panel">
+              <div class="output-header">
+                <h3>Analogy & Breakdown</h3>
+                <div class="output-actions">
+                  <button class="btn btn-secondary" id="btn-copy-explainer" title="Copy text"><i data-lucide="copy"></i></button>
+                </div>
+              </div>
+              <div class="output-content" id="explainer-output">
+                <div class="empty-state">
+                  <i data-lucide="award"></i>
+                  <h4>Analogies Make Learning Simple</h4>
+                  <p>Input a topic to see complex algorithms explained through daily life analogies.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PROBLEM SOLVER ================= -->
+        <div class="page-view" id="view-solver">
+          <div class="tool-layout">
+            <div class="card tool-sidebar-panel">
+              <h3>Step-by-Step Code Solver</h3>
+              <p>Get a complete breakdown of code logic, complexity analysis, and clean scripts.</p>
+              
+              <div class="form-group">
+                <label for="solver-lang">Target Language</label>
+                <select id="solver-lang" class="form-control">
+                  <option value="python">Python</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="cpp">C++</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="solver-problem">Problem Description</label>
+                <textarea id="solver-problem" class="form-control" placeholder="e.g., Two Sum Problem, or Reverse a Linked List. Describe custom algorithms here."></textarea>
+              </div>
+              
+              <button class="btn btn-primary" id="btn-solve" style="width: 100%;">
+                <i data-lucide="check-circle-2"></i> Solve Problem
+              </button>
+            </div>
+            
+            <div class="card tool-output-panel">
+              <div class="output-header">
+                <h3>Logical Breakdown</h3>
+                <div class="output-actions">
+                  <button class="btn btn-secondary" id="btn-copy-solver" title="Copy code solution"><i data-lucide="copy"></i></button>
+                </div>
+              </div>
+              <div class="output-content" id="solver-output">
+                <div class="empty-state">
+                  <i data-lucide="code"></i>
+                  <h4>Algorithm Breakdown</h4>
+                  <p>Provide a coding prompt to reveal the algorithmic logic and execution steps.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SUMMARIZER ================= -->
+        <div class="page-view" id="view-summarizer">
+          <div class="tool-layout">
+            <div class="card tool-sidebar-panel">
+              <h3>Study Material Summarizer</h3>
+              <p>Condense textbook notes, PDFs, or research excerpts into readable bullet lists.</p>
+              
+              <div class="form-group">
+                <label for="summarizer-text">Raw Text Material</label>
+                <textarea id="summarizer-text" class="form-control" placeholder="Paste research abstract, notes, or paper contents here..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label>Summary Type</label>
+                <div style="display: flex; gap: 10px; margin-top: 6px;">
+                  <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer;">
+                    <input type="radio" name="summary-type" value="key_takeaways" checked> Key Takeaways
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer;">
+                    <input type="radio" name="summary-type" value="highlights"> Highlights List
+                  </label>
+                </div>
+              </div>
+              
+              <button class="btn btn-primary" id="btn-summarize" style="width: 100%;">
+                <i data-lucide="align-left"></i> Summarize Text
+              </button>
+            </div>
+            
+            <div class="card tool-output-panel">
+              <div class="output-header">
+                <h3>Summarized Output</h3>
+                <div class="output-actions">
+                  <button class="btn btn-secondary" id="btn-copy-summarizer" title="Copy summary"><i data-lucide="copy"></i></button>
+                </div>
+              </div>
+              <div class="output-content" id="summarizer-output">
+                <div class="empty-state">
+                  <i data-lucide="clipboard-list"></i>
+                  <h4>Summarize Long Notes</h4>
+                  <p>Paste notes to get instantly parsed takeaways, formulas, and key summaries.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= DOCUMENT GENERATOR ================= -->
+        <div class="page-view" id="view-docgen">
+          <div class="tool-layout">
+            <div class="card tool-sidebar-panel">
+              <h3>Academic Generator</h3>
+              <p>Create assignments, project outlines, reports, or slides in standard markdown layouts.</p>
+              
+              <div class="form-group">
+                <label for="docgen-type">Material Type</label>
+                <select id="docgen-type" class="form-control">
+                  <option value="assignment">Assignment Outline</option>
+                  <option value="report">Project Report Draft</option>
+                  <option value="presentation">Presentation Slides Outline</option>
+                  <option value="viva">Viva-Voce Questions Card</option>
+                </select>
+              </div>
+              
+              <!-- Dynamic Fields Box -->
+              <div id="docgen-fields-container">
+                <!-- Fields populated via JS based on selected type -->
+              </div>
+              
+              <button class="btn btn-primary" id="btn-generate-doc" style="width: 100%;">
+                <i data-lucide="file-plus-2"></i> Generate Document
+              </button>
+            </div>
+            
+            <div class="card tool-output-panel">
+              <div class="output-header">
+                <h3>Structured Content</h3>
+                <div class="output-actions">
+                  <button class="btn btn-secondary" id="btn-copy-doc" title="Copy Markdown"><i data-lucide="copy"></i></button>
+                  <button class="btn btn-cyan" id="btn-download-doc" title="Download Text File"><i data-lucide="download"></i> Export</button>
+                </div>
+              </div>
+              <div class="output-content" id="docgen-output">
+                <div class="empty-state">
+                  <i data-lucide="files"></i>
+                  <h4>Generate Outlines in Seconds</h4>
+                  <p>Select a format, enter project values, and generate ready-to-use document formats.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= INTERVIEW PREPARATION ================= -->
+        <div class="page-view" id="view-interview">
+          <div class="tool-layout">
+            <div class="card tool-sidebar-panel">
+              <h3>Interview Preparation</h3>
+              <p>Practice technical and behavioral interview questions tailored to your field.</p>
+              
+              <div class="form-group">
+                <label for="interview-domain">Domain Specialization</label>
+                <select id="interview-domain" class="form-control">
+                  <option value="frontend">Frontend Developer</option>
+                  <option value="backend">Backend Developer</option>
+                  <option value="ai_ml">Artificial Intelligence & ML</option>
+                  <option value="hr">HR & Behavioral Round</option>
+                </select>
+              </div>
+              
+              <button class="btn btn-primary" id="btn-gen-interview" style="width: 100%;">
+                <i data-lucide="user-check"></i> Load Questions
+              </button>
+            </div>
+            
+            <div class="card tool-output-panel">
+              <div class="output-header">
+                <h3>Mock Interview Deck</h3>
+                <div class="output-actions">
+                  <!-- Empty actions -->
+                </div>
+              </div>
+              <div class="output-content" id="interview-output">
+                <div class="empty-state">
+                  <i data-lucide="briefcase"></i>
+                  <h4>Prepare for Tech & HR Panels</h4>
+                  <p>Choose your domain, load structured flashcards, and toggle answers to quiz yourself.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= STUDY PLANNER ================= -->
+        <div class="page-view" id="view-planner">
+          <div class="tool-layout">
+            <div class="card tool-sidebar-panel">
+              <h3>Create Study Schedule</h3>
+              <p>Enter your dates, goals, and daily bandwidth to generate a smart study calendar checklist.</p>
+              
+              <div class="form-group">
+                <label for="planner-goal">Learning Goal</label>
+                <input type="text" id="planner-goal" class="form-control" placeholder="e.g., Master Data Structures, Pass Physics 101" />
+              </div>
+              
+              <div class="form-group">
+                <label for="planner-date">Target Exam Date</label>
+                <input type="date" id="planner-date" class="form-control" />
+              </div>
+              
+              <div class="form-group">
+                <label for="planner-hours">Hours Available Daily</label>
+                <select id="planner-hours" class="form-control">
+                  <option value="2">2 Hours</option>
+                  <option value="4">4 Hours</option>
+                  <option value="6">6+ Hours</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="planner-level">Current Skill Level</label>
+                <select id="planner-level" class="form-control">
+                  <option value="beginner">Beginner (No background)</option>
+                  <option value="intermediate">Intermediate (Some basics)</option>
+                  <option value="advanced">Advanced (Brush-up needed)</option>
+                </select>
+              </div>
+              
+              <button class="btn btn-primary" id="btn-create-plan" style="width: 100%;">
+                <i data-lucide="calendar"></i> Generate Study Plan
+              </button>
+            </div>
+            
+            <div class="card tool-output-panel">
+              <div class="output-header">
+                <h3>Personalized Study Checklist</h3>
+                <div class="output-actions">
+                  <button class="btn btn-secondary" id="btn-copy-planner" title="Copy schedule"><i data-lucide="copy"></i></button>
+                </div>
+              </div>
+              <div class="output-content" id="planner-output">
+                <div class="empty-state">
+                  <i data-lucide="calendar"></i>
+                  <h4>Your Study Timeline</h4>
+                  <p>Genie will lay out daily tasks, checkpoints, and mock exams for your timeline.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= CODE DEBUGGER ================= -->
+        <div class="page-view" id="view-debugger">
+          <div class="tool-layout">
+            <div class="card tool-sidebar-panel">
+              <h3>Code Debugger</h3>
+              <p>Paste your buggy script and target error message to get visual code correction and details.</p>
+              
+              <div class="form-group">
+                <label for="debugger-lang">Coding Language</label>
+                <select id="debugger-lang" class="form-control">
+                  <option value="python">Python</option>
+                  <option value="javascript">JavaScript</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="debugger-code">Your Code</label>
+                <textarea id="debugger-code" class="form-control" style="font-family: var(--font-mono); font-size: 0.85rem;" placeholder="Paste buggy script here..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="debugger-error">Error Output (Optional)</label>
+                <input type="text" id="debugger-error" class="form-control" placeholder="e.g., DivisionByZeroError, undefined is not a function" />
+              </div>
+              
+              <button class="btn btn-primary" id="btn-debug" style="width: 100%;">
+                <i data-lucide="bug"></i> Debug Code
+              </button>
+            </div>
+            
+            <div class="card tool-output-panel">
+              <div class="output-header">
+                <h3>Code Resolution Diff</h3>
+                <div class="output-actions">
+                  <button class="btn btn-secondary" id="btn-copy-debug" title="Copy fix"><i data-lucide="copy"></i></button>
+                </div>
+              </div>
+              <div class="output-content" id="debugger-output">
+                <div class="empty-state">
+                  <i data-lucide="shield-alert"></i>
+                  <h4>Clean Up Broken Scripts</h4>
+                  <p>Submit buggy code to see side-by-side corrected blocks and underlying mistakes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SOCRATIC TUTOR ================= -->
+        <div class="page-view" id="view-tutor">
+          <div class="chat-container">
+            <div class="chat-history" id="tutor-chat-history">
+              <!-- Chat bubbles rendered dynamically via JS -->
+            </div>
+            <div class="chat-input-bar">
+              <input type="text" class="form-control" id="tutor-chat-input" placeholder="Type a concept or reply to the Socratic guide..." />
+              <button class="btn btn-primary" id="btn-tutor-send" style="padding: 10px 24px;">
+                <i data-lucide="send"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Client App Logic Script -->
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
